@@ -20,6 +20,7 @@ This experiment does not presume that communication backward through time is pos
 | Target date | December 9, 2026 |
 | Target time | 18:00:00 UTC |
 | Submission deadline | December 8, 2026, 18:00:00 UTC |
+| Independent archive timestamp cutoff | December 8, 2026, 18:05:00 UTC |
 | Target field | `outputValue` |
 | Prediction length | 10 binary bits |
 | Scoring | Exact match |
@@ -110,19 +111,32 @@ At the submission deadline:
 
 If the archive timestamp requirement cannot be satisfied, the experiment shall be classified as inconclusive.
 
-The eligible prediction set shall not be modified based on knowledge of the target output.
+## 9. Target Retrieval and Authentication
+
+Retrieve the NIST Randomness Beacon 2.0 pulse corresponding to December 9, 2026, at 18:00:00 UTC.
+
+The returned pulse shall satisfy the following authentication requirements:
+
+- The pulse timestamp must exactly match the designated target timestamp.
+- The pulse status code must indicate normal operation.
+- The signing certificate's SHA-512 fingerprint must match the pulse's `certificateId`.
+- The signing certificate must be valid at the designated pulse timestamp.
+- The certificate trust chain and NIST signing hostname must be verified.
+- The pulse's RSA signature must be successfully verified using SHA-512 and the corresponding signing certificate.
+- The SHA-512 hash of the correctly serialized pulse data and signature must match the published `outputValue`.
 
 Preserve:
 
 - Complete original source response.
 - Source URL and retrieval timestamp.
-- Pulse identifier.
-- Authentication evidence.
+- Chain and pulse identifiers.
+- Signing certificate and intermediate certificates.
+- Authentication procedures and verification results.
 - Complete `outputValue`.
 - Extracted ten-bit target.
 - Relevant technical documentation.
 
-Delayed publication of the exact designated pulse is permitted until the specified availability cutoff.
+Delayed publication of the exact designated pulse is permitted until December 10, 2026, at 18:00:00 UTC.
 
 If the designated pulse remains unavailable or cannot be authenticated by that cutoff, the experiment shall be classified as inconclusive.
 
