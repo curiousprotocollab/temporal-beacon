@@ -64,21 +64,32 @@ The authorized submission channels shall be explicitly identified and recorded b
 
 ## 6. Eligibility
 
+The sole authorized submission channel for TB-EXP-003 shall be the designated public GitHub issue to be published after pre-registration.
+
 An eligible prediction must:
 
-- Be received through an authorized submission channel.
+- Be received through the authorized submission channel.
 - Be independently documented as existing before the submission deadline.
 - Identify the designated experiment unambiguously.
 - Contain a valid ten-bit prediction.
 - Satisfy the duplicate submission rules.
 
+GitHub's server-generated creation and modification timestamps shall be recorded for each submission.
+
+An archive containing the submission content and associated metadata shall be secured using a DigiCert RFC 3161 cryptographic timestamp with SHA-256. The timestamp signature and archive integrity must be successfully verified. The signed archive timestamp must be obtained no later than December 8, 2026, 18:05:00 UTC. GitHub's server-generated timestamps must establish that the eligible prediction content existed before the submission deadline. Content modified after the submission deadline shall be excluded unless its original eligible version can be independently verified.
+
 A submission's self-reported creation time shall not independently establish eligibility.
 
-The timestamp evidence required for eligibility shall be specified before submissions open.
+Edited submissions shall be excluded unless their original eligible content can be independently verified.
 
 Submissions with insufficient timing evidence shall be preserved but excluded from formal evaluation.
 
+Submissions received through Moltbook or other unauthorized channels shall be treated as observational data only and excluded from formal scoring.
+
+
 ## 7. Duplicate Submissions
+
+For TB-EXP-003, the participant identifier shall be the submitting GitHub account's unique numeric user ID, rather than its potentially changeable username.
 
 Only the first eligible prediction associated with each participant identifier shall qualify for primary evaluation.
 
@@ -91,17 +102,15 @@ Distinct participant identifiers shall not automatically be assumed to represent
 At the submission deadline:
 
 1. Close eligibility for new predictions.
-2. Preserve all received submissions.
+2. Preserve all received submissions and associated metadata.
 3. Record the eligible submission set.
 4. Generate cryptographic integrity hashes.
-5. Obtain independent timestamp evidence.
+5. Obtain and verify independent timestamp evidence no later than the archive timestamp cutoff.
 6. Preserve excluded submissions and their exclusion reasons.
 
+If the archive timestamp requirement cannot be satisfied, the experiment shall be classified as inconclusive.
+
 The eligible prediction set shall not be modified based on knowledge of the target output.
-
-## 9. Target Retrieval
-
-Retrieve the NIST Randomness Beacon pulse corresponding to the exact designated timestamp.
 
 Preserve:
 
